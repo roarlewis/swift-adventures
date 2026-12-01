@@ -47,15 +47,21 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //
             // Copy the previous implementation here, and remove the nil coalescing.
             //
-            // (Make sure that you COPY the previous step forward to each next step!)
-            //
+            
+
+            let x: Color?  // or maybe SomeType? if b is also optional
+                if let aUnwrapped = user.avatar?.style.backgroundColor {
+                    x = aUnwrapped
+                } else {
+                    x = appTheme.backgroundColor
+                }
+
+            return x;
             // ⚠️⚠️⚠️
             // Implement this step so that you **only access each property once**, and do not repeat
             // subexpressions. (For example, your solution should say `appTheme.backgroundColor`
             // once.) You can achieve this by creating multiple intermediate variables, just like
             // `x` in the example above.
-
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
 
             // Remember to run the tests when you have completed each step!
         },
@@ -92,6 +98,32 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //     }
             //
             // Copy the previous method here, and remove all the optional chaining.
+            
+            // let x: Color?  // or maybe SomeType? if b is also optional
+            //     if let aUnwrapped = user.avatar?.style.backgroundColor {
+            //         x = aUnwrapped
+            //     } else {
+            //         x = appTheme.backgroundColor
+            //     }
+
+            let firstVariable: Color?
+                if let aUnwrapped = user.avatar {
+                    firstVariable = aUnwrapped.style.backgroundColor
+                } else {
+                    firstVariable = nil;
+                }
+
+            let secondVariable: Color?
+                if let aUnwrapped = firstVariable {
+                    secondVariable = aUnwrapped
+                } else {
+                    secondVariable = appTheme.backgroundColor
+                }
+
+            return secondVariable;
+
+
+
             //
             // When you have combined step 1 and step 2, you should end up with something like this:
             //
@@ -103,8 +135,6 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //      using firstVariable where appropriate>
             //     –––––––––––––––––––––––
             //     return secondVariable
-
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
 
             // (You may find that this step is tricky to unpuzzle. The solution is not so terrible,
             // but it’s easy to get tangled up looking for it! For the problems students most
@@ -137,7 +167,23 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //
             // Copy the previous implementation here, and remove all the optional binding.
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let firstVariable: Color?
+                switch user.avatar {
+                    case .some(let aUnwrapped):
+                        firstVariable = aUnwrapped.style.backgroundColor
+                    case .none:
+                        firstVariable = nil;
+
+
+                }
+            let secondVariable: Color?
+                switch firstVariable {
+                    case .some(let aUnwrapped):
+                        secondVariable = aUnwrapped
+                    case .none:
+                        secondVariable = appTheme.backgroundColor;
+                }
+            return secondVariable;
 
             // (You’re remembering to rerun the tests after each step, right?)
         },
@@ -150,7 +196,23 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             // say .none instead of Optional.none if Swift can already infer that it’s an Optional
             // from context, but for this exercise, we’re spelling everything out in full!)
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let firstVariable: Optional<Color>
+                switch user.avatar {
+                    case .some(let aUnwrapped):
+                        firstVariable = aUnwrapped.style.backgroundColor
+                    case .none:
+                        firstVariable = Optional.none;
+
+
+                }
+            let secondVariable: Optional<Color>
+                switch firstVariable {
+                    case .some(let aUnwrapped):
+                        secondVariable = aUnwrapped
+                    case .none:
+                        secondVariable = appTheme.backgroundColor;
+                }
+            return secondVariable;
         },
 
         "Step 5: Make implicit optional wrapping explicit": {
@@ -179,7 +241,21 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //
             // Copy the previous implementation here and remove Swift’s automatic Optional wrapping.
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let firstVariable: Optional<Color>
+                switch user.avatar {
+                    case .some(let aUnwrapped):
+                        firstVariable = aUnwrapped.style.backgroundColor
+                    case .none:
+                        firstVariable = Optional.none;
+                }
+            let secondVariable: Optional<Color>
+                switch firstVariable {
+                    case .some(let aUnwrapped):
+                        secondVariable = Optional.some(aUnwrapped)
+                    case .none:
+                        secondVariable = appTheme.backgroundColor
+                }
+            return secondVariable;
         },
 
         "Step 6: Verify desugaring using FakeOptional": { try { () -> FakeOptional<Color> in  // 🚨 DO NOT MODIFY THIS LINE! It ensures that you are returning a FakeOptional.
@@ -202,7 +278,21 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //
             // After doing this, your code should still compile and all the tests should still pass.
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let firstVariable: FakeOptional<Color>
+                switch user.avatar.fakeOptional {
+                    case .some(let aUnwrapped):
+                        firstVariable = aUnwrapped.style.backgroundColor.fakeOptional
+                    case .none:
+                        firstVariable = FakeOptional.none;
+                }
+            let secondVariable: FakeOptional<Color>
+                switch firstVariable {
+                    case .some(let aUnwrapped):
+                        secondVariable = FakeOptional.some(aUnwrapped)
+                    case .none:
+                        secondVariable = appTheme.backgroundColor.fakeOptional
+                }
+            return secondVariable;
 
             // Run the tests one more time, and make sure it says:
             //
